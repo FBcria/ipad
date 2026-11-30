@@ -1,8 +1,0 @@
-Package: com.wjf.ballkeyapp
-Name: BallKey
-Version: 6.0.4
-Architecture: iphoneos-arm
-Description: Instalador e ativador do BallKey
-Maintainer: martidev333
-Author: martidev333
-Section: Utilities

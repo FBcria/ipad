@@ -1,34 +1,13 @@
-name: FFExternal
-options:
-  bundleIdPrefix: com.venice
-  deploymentTarget:
-    iOS: "15.0"
-  createIntermediateGroups: true
-settings:
-  base:
-    MARKETING_VERSION: "1.0.0"
-    CURRENT_PROJECT_VERSION: "1"
-    SWIFT_VERSION: "5.0"
-    TARGETED_DEVICE_FAMILY: "1"
-    ARCHS: arm64
-    ENABLE_BITCODE: "NO"
-    ONLY_ACTIVE_ARCH: "NO"
-targets:
-  FFExternal:
-    type: application
-    platform: iOS
-    sources:
-      - path: Sources
-        excludes:
-          - "Info.plist"
-          - "ffexternal.entitlements"
-          - "Bridge.h"
-    settings:
-      base:
-        INFOPLIST_FILE: Sources/Info.plist
-        CODE_SIGN_ENTITLEMENTS: Sources/ffexternal.entitlements
-        CODE_SIGNING_ALLOWED: "NO"
-        CODE_SIGNING_REQUIRED: "NO"
-        PRODUCT_BUNDLE_IDENTIFIER: com.venice.ffexternal
-        SWIFT_OBJC_BRIDGING_HEADER: Sources/Bridge.h
-        OTHER_LDFLAGS: "-framework IOKit -framework AVKit -framework GameController -framework CoreText"
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  tipa:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen ldid
+      - run: chmod +x build.sh && ./build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FFExternal-tipa
+          path: FFExternal.tipa
